@@ -98,6 +98,136 @@ def level_1():
                 return True    
 
 
+def level_2():
+    global health , score 
+    print("\n----- Level 2 : The corridor-----")
+    print("You are in a long corridor with three rooms and some stairs.")
+
+    library_done = False 
+    kitchen_done = False
+    armory_done = False
+    cellar_done = False
+
+
+    while True:
+        show_status()
+        print("1. Go into the library")
+        print("2. Go into the kitchen")
+        print("3. Go into the armory")
+        print("4. Go into the dark cellar")
+        print("5. Go down the stairs")
+        choice = get_number(5)
+
+        if choice == 1 :  
+            if library_done:
+                print("You already tried the library")
+
+            else: 
+                library_done = True 
+                if ask_riddle("A Magic books asks ; What is 7 * 8", "56"):     
+                    score+=15
+                    print("The book gives you the gold coin. (+15 in Score)")
+
+                else:
+                    print("The book closes. You are getting nothing!!! So sorry")    
+
+        elif choice == 2 : 
+
+            if kitchen_done:
+
+                print("The pot is empty now..") 
+
+            else : 
+
+                kitchen_done = True            
+                print("There is a pot of strange stew.")
+                print("1. Eat it")
+                print("2. Leave it")
+
+                if get_number(2) == 1 :
+
+                    if random.randint(1 , 2) == 1 : 
+
+                        health+=20
+                        if health == 100:
+                            health = 100
+
+                    else : 
+                        health = health - 15        
+                        print("It was poisoned! (-15 health)")
+                        print("SON")
+
+
+        elif choice == 3 : 
+            if armory_done:
+                print(" You already took something ")
+
+            else:
+                armory_done = True    
+                print("You can only carry one thing")
+                print("1. Take the sword ")
+                print("2. Take the shield")
+                if get_number(2) == 1 :
+                    items.append("sword")
+                else: 
+                    items.append("shield")   
+
+                score+=10     
+                print("You take it (+10 score)")
+                if random.randint(1, 2) == 1:
+                    health = health + 30
+
+                    if health > 100:
+                        health = 100
+                    print("+30 points")
+
+        elif choice == 4 :             
+            if cellar_done:
+
+
+                print("The celler is empty now ")
+
+            elif "lantern" not in items:    
+
+                  
+                  print("The cellar is too dark to enter. You need a light.")
+            else:
+                cellar_done = True
+                print("Your lantern shows a small chest!")
+
+                if random.randint(1, 2) == 1:
+
+                    health = health + 30
+                    if health > 100:
+
+
+                        health = 100
+                    print("It has a healing potion! (+30 health)")
+                else:
+
+                    score = score + 20
+
+                    print("It is full of gold! (+20 score)")
+        else:
+            return True
+
+        if health <= 0:
+            return False 
+
+                          
+
+
+
+                
+
+
+              
+
+
+
+
+
+
 
 
 
