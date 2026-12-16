@@ -48,6 +48,7 @@ def level_1():
         print("1. Search the bed")
         print("2. Look out the window")
         print ("3. Check the shelf")
+        print("4. Try the door")
         choice = get_number(4)          
 
         if choice == 1  :   
@@ -87,7 +88,7 @@ def level_1():
             else:
                 print("The Key fits, but the lock has a riddle")  
 
-                if ask_riddle("What has keys but cannot open locks?" "piano"):
+                if ask_riddle("What has keys but cannot open locks?", "piano"):
                     score+=20
                     print("The door opens")
                     print("+20 Score Added")
@@ -149,13 +150,13 @@ def level_2():
                     if random.randint(1 , 2) == 1 : 
 
                         health+=20
-                        if health == 100:
+                        if health > 100:
                             health = 100
+                        print("It was tasty! (+20 health)")
 
                     else : 
                         health = health - 15        
                         print("It was poisoned! (-15 health)")
-                        print("SON")
 
 
         elif choice == 3 : 
@@ -179,13 +180,13 @@ def level_2():
 
                     if health > 100:
                         health = 100
-                    print("+30 points")
+                    print("+30 health")
 
         elif choice == 4 :             
             if cellar_done:
 
 
-                print("The celler is empty now ")
+                print("The cellar is empty now ")
 
             elif "lantern" not in items:    
 
@@ -217,11 +218,11 @@ def level_2():
 def level_3():
     global health , score , ending 
     print("-----Level 3 : The Stone Guardian-----")  
-    print("A big stone gurdain blocks the exit.")
+    print("A big stone guardian blocks the exit.")
     show_status()
     print("1. Fight it")
     print("2. Answer the riddle")
-    print("2. Sneak past it")
+    print("3. Sneak past it")
     choice = get_number(3)
 
     if choice == 1 :
@@ -239,7 +240,7 @@ def level_3():
          ending = "wise"
         else: 
             health-=30 
-            print("The gurdain hits you as you run past! (-30 health)")
+            print("The guardian hits you as you run past! (-30 health)")
             ending = "lucky"
 
     else : 
@@ -256,7 +257,7 @@ def level_3():
             ending = "sneaky"
         else :
             health = health - 30
-            print("The guardain wakes up and hits you(-30 health)")
+            print("The guardian wakes up and hits you(-30 health)")
             ending = "lucky"
 
 
@@ -281,7 +282,8 @@ def show_ending(alive):
         print(f"{player_name} fought the guardian and won!")
 
     elif ending == "sneaky"  :
-        print(f"{player_name}slipped away quietly")
+        print("Ending: the sneaky escape")
+        print(f"{player_name} slipped away quietly")
 
     else : 
         print("Ending: the lucky escape")     
@@ -293,7 +295,7 @@ def show_ending(alive):
 def play_game():
     global player_name, health, score, best_score, items, ending 
 
-    #RESETTING EVERYTHING FOR THE NEW ROUNF OF GAME BRO
+    #RESETTING EVERYTHING FOR THE NEW ROUND OF GAME BRO
     health = 100
     score = 0
     items = []
@@ -302,7 +304,7 @@ def play_game():
     while player_name == "":
         player_name = input("What is your name warrior? : ").strip().title()
 
-    print(f"Good luck{player_name}")
+    print(f"Good luck {player_name}")
 
     alive = level_1()
     if alive:
@@ -344,4 +346,3 @@ while True :
 
 print("Thanks for playing")
 print("Hope you liked it!!!!")
-
